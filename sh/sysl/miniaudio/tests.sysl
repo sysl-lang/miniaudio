@@ -56,7 +56,7 @@ no_backend()
         Ok(_) -> assert(false)
         Err(e) ->
             assert_eq(e.code, -203)
-            assert_eq(str(e), "No backend (-203)")
+            assert_eq(e.to_string(), "No backend (-203)")
 
 @test("the default context finds some backend")
 default_context()

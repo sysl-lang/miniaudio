@@ -13,6 +13,7 @@ module sh.sysl.miniaudio
 
 import sh.sysl.miniaudio.c
 import sysl.buf.{Buf, buf}
+import sysl.raw.ptr_cast
 import sysl.slices.as_ptr
 
 /** A device as enumeration reports it -- the three fields every backend is required to fill.

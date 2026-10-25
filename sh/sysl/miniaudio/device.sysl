@@ -19,6 +19,7 @@
 module sh.sysl.miniaudio
 
 import sh.sysl.miniaudio.c
+import sysl.raw.ptr_cast
 
 /** Where a device is in its life. `Starting` and `Stopping` are only ever seen from another thread
  * while `start` or `stop` is in progress.

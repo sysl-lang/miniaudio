@@ -1,6 +1,7 @@
 module sh.sysl.miniaudio.c
 @tests
 
+import sysl.raw.ptr_cast
 import sysl.slices.is_aligned
 
 // The raw layer is a set of numbers read out of the header, and these hold each one against what a C

@@ -7,7 +7,7 @@ Audio playback and capture for sysl, bound to [miniaudio](https://miniaud.io) 0.
 
 ```hocon
 dependencies {
-  miniaudio { git = "github.com/sysl-lang/miniaudio", version = "0.1.1" }
+  miniaudio { git = "github.com/sysl-lang/miniaudio", version = "0.1.2" }
 }
 ```
 
@@ -80,7 +80,7 @@ is an `Atomic`. `Frames` and the slices it hands out are only valid until the ca
 - **Decoders, encoders, waveform and noise generators, the node graph, the engine and the resource
   manager.** Each is a large subsystem of its own — the engine alone is a mixer, a spatializer and a
   sound-file cache — and each would be its own package's worth of design. They are compiled *out*
-  (`MA_NO_DECODING` and five more in `package.hocon`'s `defines`), so a consumer does not link them.
+  (`MA_NO_DECODING` and five more in `sysl.hocon`'s `defines`), so a consumer does not link them.
 - **Loopback devices.** Only WASAPI implements them, so there is nothing on the other platforms to
   test the binding against.
 - **The notification callback** (started/stopped/rerouted/interrupted). It is a second
@@ -219,7 +219,7 @@ miniaudio **0.11.25**, from `https://github.com/mackron/miniaudio/archive/refs/t
 | `miniaudio.h` | `ac7af4de748b7e26b777f37e01cee313a308a7296a3eb080e2906b320cc55c89` |
 | `miniaudio.c` | `ab1984bb9804ffd7b0303813595d0b345a8a86c34da1daffc353a14b34102a65` |
 
-Both files are byte-identical to the tarball's; the build options live in `package.hocon`, not in the
+Both files are byte-identical to the tarball's; the build options live in `sysl.hocon`, not in the
 vendored source.
 
 ## Licence

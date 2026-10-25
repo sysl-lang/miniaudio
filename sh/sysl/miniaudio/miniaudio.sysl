@@ -24,6 +24,7 @@
 module sh.sysl.miniaudio
 
 import sh.sysl.miniaudio.c
+import sysl.raw.ptr_cast
 import sysl.text.from_cstring
 
 /** A miniaudio failure. `code` is the negative `ma_result` it answered with. */
@@ -35,7 +36,7 @@ struct Error
 
 impl Display for Error
     display(self, out: *Writer, fmt: FormatSpec) =
-        display_str(self.message() + " (" + str(self.code) + ")", out, fmt)
+        display_str(self.message() + " (" + self.code.to_string() + ")", out, fmt)
 
 /** Two errors are the same error when they are the same code. */
 impl Eq for Error
