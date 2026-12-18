@@ -112,7 +112,7 @@ context(backends: []const Backend = []) -> Result[&Context, Error]
     for b in backends
         codes.push(backend_code(b))
 
-    val list: *i32 = if codes.is_empty() then null else as_ptr(codes.view())
+    val list: *const i32 = if codes.is_empty() then null else as_ptr(codes.view())
     val r = c.context_init(list, u32(codes.len()), null, raw)
 
     if r != c.SUCCESS

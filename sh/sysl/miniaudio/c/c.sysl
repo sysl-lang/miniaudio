@@ -36,14 +36,14 @@ extern "ma_get_bytes_per_sample" bytes_per_sample(format: i32) -> u32
 // miniaudio's own allocator, which is the C library's `malloc` unless the build says otherwise. A
 // context and a device live in storage from here rather than inline in a sysl struct, because
 // neither may move once initialised and a destructor is handed a copy of the struct it runs for.
-extern "ma_calloc" calloc(size: usize, callbacks: *u8) -> *u8
-extern "ma_free" free(p: *u8, callbacks: *u8)
+extern "ma_calloc" calloc(size: usize, callbacks: *const u8) -> *u8
+extern "ma_free" free(p: *u8, callbacks: *const u8)
 
 // ## The context
 
 // `backends` may be null with a count of 0, which is miniaudio's default priority order; the config
 // may be null for every default.
-extern "ma_context_init" context_init(backends: *i32, count: u32, config: *u8, ctx: *Context) -> i32
+extern "ma_context_init" context_init(backends: *const i32, count: u32, config: *const u8, ctx: *Context) -> i32
 extern "ma_context_uninit" context_uninit(ctx: *Context) -> i32
 extern "ma_context_is_loopback_supported" context_is_loopback_supported(ctx: *Context) -> u32
 
@@ -52,19 +52,19 @@ extern "ma_context_get_devices" context_get_devices(ctx: *Context, playback: **D
                                                     playback_count: *u32, capture: **DeviceInfo,
                                                     capture_count: *u32) -> i32
 
-extern "ma_device_id_equal" device_id_equal(a: *DeviceId, b: *DeviceId) -> u32
+extern "ma_device_id_equal" device_id_equal(a: *const DeviceId, b: *const DeviceId) -> u32
 
 // ## The device
 
 // `*out = ma_device_config_init(device_type)`, through the shim.
 extern "sysl_ma_device_config_init" device_config_init(out: *DeviceConfig, device_type: i32)
 
-extern "ma_device_init" device_init(ctx: *Context, config: *DeviceConfig, dev: *Device) -> i32
+extern "ma_device_init" device_init(ctx: *Context, config: *const DeviceConfig, dev: *Device) -> i32
 extern "ma_device_uninit" device_uninit(dev: *Device)
 extern "ma_device_start" device_start(dev: *Device) -> i32
 extern "ma_device_stop" device_stop(dev: *Device) -> i32
-extern "ma_device_is_started" device_is_started(dev: *Device) -> u32
-extern "ma_device_get_state" device_get_state(dev: *Device) -> i32
+extern "ma_device_is_started" device_is_started(dev: *const Device) -> u32
+extern "ma_device_get_state" device_get_state(dev: *const Device) -> i32
 extern "ma_device_set_master_volume" device_set_master_volume(dev: *Device, volume: f32) -> i32
 extern "ma_device_get_master_volume" device_get_master_volume(dev: *Device, volume: *f32) -> i32
 
