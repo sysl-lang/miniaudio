@@ -27,9 +27,9 @@ opaque struct DeviceId
 
 // ## The library
 
-extern "ma_version_string" version_string() -> *u8
-extern "ma_result_description" result_description(r: i32) -> *u8
-extern "ma_get_backend_name" backend_name(b: i32) -> *u8
+extern "ma_version_string" version_string() -> *const u8
+extern "ma_result_description" result_description(r: i32) -> *const u8
+extern "ma_get_backend_name" backend_name(b: i32) -> *const u8
 extern "ma_is_backend_enabled" is_backend_enabled(b: i32) -> u32
 extern "ma_get_bytes_per_sample" bytes_per_sample(format: i32) -> u32
 

@@ -2,6 +2,7 @@ module sh.sysl.miniaudio.c
 @tests
 
 import sysl.raw.ptr_cast
+import sysl.text.from_cstring
 import sysl.slices.is_aligned
 
 // The raw layer is a set of numbers read out of the header, and these hold each one against what a C
@@ -101,3 +102,13 @@ strings()
     assert_eq(n[0], u8('N'))
     assert_eq(n[4], 0)
     assert(result_description(NO_BACKEND) != null)
+
+// The header returns `const char*` from all three, so each reads through `from_cstring` as is.
+@test("the C string returns are const and read as text")
+const_strings()
+    val name: *const u8 = backend_name(BACKEND_NULL)
+    val why: *const u8 = result_description(NO_BACKEND)
+    val ver: *const u8 = version_string()
+    assert_eq(from_cstring(name).unwrap(), "Null")
+    assert(from_cstring(why).unwrap().len > 0)
+    assert(from_cstring(ver).unwrap().len > 0)
